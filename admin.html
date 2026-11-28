@@ -1,0 +1,411 @@
+ <!DOCTYPE html>
+ <html lang="zh-CN">
+ <head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <meta name="robots" content="noindex, nofollow" />
+   <title>管理后台 · MengMeng Games</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="/styles.css" />
+ </head>
+ <body>
+   <header class="site-header">
+     <div class="wrap bar">
+       <a href="/" class="logo"><span class="dot" aria-hidden="true"></span> 管理后台</a>
+       <nav class="nav-links">
+         <a href="/" class="admin-link">← 返回首页</a>
+       </nav>
+     </div>
+   </header>
+
+   <main class="wrap">
+     <!-- LOGIN VIEW -->
+     <section id="loginView">
+       <div class="admin-login card">
+         <h2>ADMIN LOGIN</h2>
+         <p class="mono" style="color:var(--color-muted)">登录以配置游戏与联系方式</p>
+         <form id="loginForm" class="stack" novalidate>
+           <div class="field">
+             <label for="user">账号</label>
+             <input id="user" name="user" autocomplete="username" placeholder="admin" />
+           </div>
+           <div class="field">
+             <label for="pass">密码</label>
+             <input id="pass" name="pass" type="password" autocomplete="current-password" placeholder="••••••" />
+           </div>
+           <div class="err" id="loginErr" aria-live="polite"></div>
+           <button class="btn btn-primary" type="submit">登录</button>
+         </form>
+       </div>
+     </section>
+
+     <!-- DASHBOARD VIEW -->
+     <section id="dashView" style="display:none">
+       <div class="topbar">
+         <h2>配置中心</h2>
+         <button class="btn btn-danger" id="logoutBtn">退出登录</button>
+       </div>
+       <div class="admin-dash">
+
+         <div class="card panel">
+           <h3>网站信息</h3>
+           <form id="siteForm" class="stack" novalidate>
+             <div class="form-grid">
+               <div class="field">
+                 <label for="s_name">站点名称</label>
+                 <input id="s_name" />
+               </div>
+               <div class="field">
+                 <label for="s_domain">显示域名</label>
+                 <input id="s_domain" />
+               </div>
+             </div>
+             <div class="field">
+               <label for="s_tagline">标语</label>
+               <input id="s_tagline" />
+             </div>
+             <div class="field">
+               <label for="s_copyright">页脚版权文案</label>
+               <input id="s_copyright" />
+             </div>
+             <div class="save-msg" id="siteMsg"></div>
+             <button class="btn btn-primary" type="submit">保存网站信息</button>
+           </form>
+         </div>
+
+         <div class="card panel">
+           <h3>游戏列表</h3>
+           <div id="gameList"></div>
+           <hr style="border:none;border-top:1px solid var(--color-border);margin:18px 0" />
+           <h3 style="color:var(--color-fg)">添加新游戏</h3>
+           <form id="gameForm" class="stack" novalidate>
+             <div class="form-grid">
+               <div class="field">
+                 <label for="g_emoji">图标（表情或文字）</label>
+                 <input id="g_emoji" placeholder="🎮" />
+               </div>
+               <div class="field">
+                 <label for="g_name">名称</label>
+                 <input id="g_name" required />
+               </div>
+             </div>
+             <div class="field">
+               <label for="g_desc">描述</label>
+               <input id="g_desc" />
+             </div>
+             <div class="field">
+               <label for="g_url">链接（外部游戏网站）</label>
+               <input id="g_url" placeholder="https://..." />
+               <span class="hint">留空 = 标记为本站内置游戏（如五子棋）</span>
+             </div>
+             <div class="save-msg" id="gameMsg"></div>
+             <button class="btn btn-primary" type="submit">添加游戏</button>
+           </form>
+         </div>
+
+         <div class="card panel">
+           <h3>联系方式 / 二维码</h3>
+           <div id="contactList"></div>
+           <hr style="border:none;border-top:1px solid var(--color-border);margin:18px 0" />
+           <h3 style="color:var(--color-fg)">添加联系方式</h3>
+           <form id="contactForm" class="stack" novalidate>
+             <div class="form-grid">
+               <div class="field">
+                 <label for="c_name">名称</label>
+                 <input id="c_name" required />
+               </div>
+               <div class="field">
+                 <label for="c_sub">副标题</label>
+                 <input id="c_sub" />
+               </div>
+             </div>
+             <div class="field">
+               <label for="c_type">类型</label>
+               <select id="c_type">
+                 <option value="wechat-group">微信群</option>
+                 <option value="wechat-mp">微信公众号</option>
+                 <option value="qq-group">QQ 群</option>
+                 <option value="email">邮箱</option>
+                 <option value="other">其他</option>
+               </select>
+             </div>
+             <div class="field">
+               <label for="c_qr">二维码图片地址（URL）</label>
+               <input id="c_qr" placeholder="https://.../qrcode.png" />
+               <span class="hint">支持图片 URL；留空则显示「待配置」占位</span>
+             </div>
+             <div class="save-msg" id="contactMsg"></div>
+             <button class="btn btn-primary" type="submit">添加联系方式</button>
+           </form>
+         </div>
+
+         <div class="card panel">
+           <h3>修改密码</h3>
+           <form id="passForm" class="stack" novalidate>
+             <div class="field">
+               <label for="p_cur">当前密码</label>
+               <input id="p_cur" type="password" autocomplete="current-password" required />
+             </div>
+             <div class="form-grid">
+               <div class="field">
+                 <label for="p_new">新密码</label>
+                 <input id="p_new" type="password" autocomplete="new-password" required />
+               </div>
+               <div class="field">
+                 <label for="p_new2">确认新密码</label>
+                 <input id="p_new2" type="password" autocomplete="new-password" required />
+               </div>
+             </div>
+             <div class="err" id="passErr" aria-live="polite"></div>
+             <div class="save-msg" id="passMsg"></div>
+             <button class="btn btn-primary" type="submit">更新密码</button>
+           </form>
+         </div>
+
+       </div>
+     </section>
+   </main>
+
+   <script src="/config.js"></script>
+   <script>
+   (function () {
+     var API = SiteConfig.apiBase;
+     var TOKEN_KEY = 'mengmeng_admin_token';
+     var cfg = null;
+
+     function token() { return localStorage.getItem(TOKEN_KEY) || ''; }
+     function setToken(t) { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); }
+
+     async function api(path, opts) {
+       opts = opts || {};
+       opts.headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+       if (token()) opts.headers.Authorization = 'Bearer ' + token();
+       var res = await fetch(API + path, opts);
+       var data = null;
+       try { data = await res.json(); } catch (e) {}
+       if (!res.ok) {
+         var msg = (data && data.error) ? data.error : ('请求失败 ' + res.status);
+         var err = new Error(msg); err.status = res.status; err.data = data;
+         throw err;
+       }
+       return data;
+     }
+
+     // ---- views ----
+     var loginView = document.getElementById('loginView');
+     var dashView = document.getElementById('dashView');
+
+     function showDash() { loginView.style.display = 'none'; dashView.style.display = 'block'; }
+     function showLogin() { dashView.style.display = 'none'; loginView.style.display = 'block'; }
+
+     async function bootstrap() {
+       if (!token()) { showLogin(); return; }
+       try {
+         var res = await fetch(API + '/api/me', { headers: { Authorization: 'Bearer ' + token() } });
+         if (res.status === 401) { setToken(''); showLogin(); return; }
+         cfg = await api('/api/admin/config');
+         populate();
+         showDash();
+       } catch (e) {
+         // API unreachable: show dashboard with fallback data so admin can still prepare edits.
+         cfg = JSON.parse(JSON.stringify(SiteConfig.fallback));
+         populate();
+         showDash();
+         toast('后台接口暂不可用，正在使用本地默认值（保存时会自动重连）');
+       }
+     }
+
+     function populate() {
+       document.getElementById('s_name').value = cfg.site.name || '';
+       document.getElementById('s_tagline').value = cfg.site.tagline || '';
+       document.getElementById('s_domain').value = cfg.site.domain || '';
+       document.getElementById('s_copyright').value = cfg.site.copyright || '';
+       renderGamesAdmin();
+       renderContactsAdmin();
+     }
+
+     function renderGamesAdmin() {
+       var box = document.getElementById('gameList');
+       box.innerHTML = '';
+       (cfg.games || []).forEach(function (g) {
+         var row = document.createElement('div');
+         row.className = 'list-row';
+         var isBuiltin = !g.url;
+         row.innerHTML =
+           '<div class="ic" aria-hidden="true">' + (g.emoji || '🎮') + '</div>' +
+           '<div class="meta"><span class="t"></span><span class="u"></span></div>' +
+           '<div class="act"><button class="del" data-id="' + g.id + '">删除</button></div>';
+         row.querySelector('.t').textContent = g.name;
+         row.querySelector('.u').textContent = isBuiltin ? '内置游戏' : g.url;
+         if (isBuiltin) row.querySelector('.del').style.display = 'none';
+         row.querySelector('.del').onclick = function () {
+           if (confirm('确定删除游戏「' + g.name + '」？')) removeGame(g.id);
+         };
+         box.appendChild(row);
+       });
+     }
+
+     function renderContactsAdmin() {
+       var box = document.getElementById('contactList');
+       box.innerHTML = '';
+       (cfg.contacts || []).forEach(function (c) {
+         var row = document.createElement('div');
+         row.className = 'list-row';
+         var typeLabel = { 'wechat-group': '微信群', 'wechat-mp': '公众号', 'qq-group': 'QQ群', 'email': '邮箱', 'other': '其他' }[c.type] || c.type || '';
+         row.innerHTML =
+           '<div class="ic" aria-hidden="true">📱</div>' +
+           '<div class="meta"><span class="t"></span><span class="u"></span></div>' +
+           '<div class="act"><button class="del" data-id="' + c.id + '">删除</button></div>';
+         row.querySelector('.t').textContent = c.name;
+         row.querySelector('.u').textContent = typeLabel + (c.qr ? ' · 已配图' : ' · 待配图');
+         row.querySelector('.del').onclick = function () {
+           if (confirm('确定删除「' + c.name + '」？')) removeContact(c.id);
+         };
+         box.appendChild(row);
+       });
+     }
+
+     // ---- login ----
+     document.getElementById('loginForm').addEventListener('submit', async function (e) {
+       e.preventDefault();
+       var err = document.getElementById('loginErr');
+       err.textContent = '';
+       var user = document.getElementById('user').value.trim();
+       var pass = document.getElementById('pass').value;
+       try {
+         var data = await api('/api/admin/login', {
+           method: 'POST',
+           body: JSON.stringify({ username: user, password: pass })
+         });
+         setToken(data.token);
+         toast('登录成功');
+         await loadAdminConfig();
+         showDash();
+       } catch (ex) {
+         err.textContent = ex.status === 401 ? '账号或密码错误' : (ex.message || '登录失败');
+       }
+     });
+
+     async function loadAdminConfig() {
+       try { cfg = await api('/api/admin/config'); }
+       catch (e) { cfg = JSON.parse(JSON.stringify(SiteConfig.fallback)); toast('接口不可用，使用默认值'); }
+       populate();
+     }
+
+     document.getElementById('logoutBtn').onclick = async function () {
+       try { await api('/api/admin/logout', { method: 'POST' }); } catch (e) {}
+       setToken('');
+       showLogin();
+       toast('已退出');
+     };
+
+     // ---- save helpers ----
+     function flash(id, ok) {
+       var el = document.getElementById(id);
+       el.textContent = ok ? '✓ 已保存' : '';
+       el.classList.add('show');
+       setTimeout(function () { el.classList.remove('show'); }, 2000);
+     }
+
+     document.getElementById('siteForm').addEventListener('submit', async function (e) {
+       e.preventDefault();
+       cfg.site = {
+         name: document.getElementById('s_name').value.trim() || 'MengMeng Games',
+         tagline: document.getElementById('s_tagline').value.trim(),
+         domain: document.getElementById('s_domain').value.trim(),
+         copyright: document.getElementById('s_copyright').value.trim()
+       };
+       try { await api('/api/admin/config', { method: 'PUT', body: JSON.stringify({ site: cfg.site }) }); flash('siteMsg'); }
+       catch (ex) { toast('保存失败：' + ex.message); }
+     });
+
+     document.getElementById('gameForm').addEventListener('submit', async function (e) {
+       e.preventDefault();
+       var name = document.getElementById('g_name').value.trim();
+       if (!name) { toast('请填写游戏名称'); return; }
+       var url = document.getElementById('g_url').value.trim();
+       var g = {
+         id: 'g_' + Date.now(),
+         kind: url ? 'url' : 'builtin',
+         emoji: document.getElementById('g_emoji').value.trim() || '🎮',
+         name: name,
+         desc: document.getElementById('g_desc').value.trim(),
+       };
+       if (url) g.url = url; else g.builtin = true;
+       cfg.games = cfg.games || [];
+       cfg.games.push(g);
+       try {
+         await api('/api/admin/config', { method: 'PUT', body: JSON.stringify({ games: cfg.games }) });
+         renderGamesAdmin();
+         e.target.reset();
+         flash('gameMsg');
+       } catch (ex) { toast('保存失败：' + ex.message); }
+     });
+
+     async function removeGame(id) {
+       cfg.games = (cfg.games || []).filter(function (g) { return g.id !== id; });
+       try {
+         await api('/api/admin/config', { method: 'PUT', body: JSON.stringify({ games: cfg.games }) });
+         renderGamesAdmin();
+         toast('已删除');
+       } catch (ex) { toast('删除失败：' + ex.message); }
+     }
+
+     document.getElementById('contactForm').addEventListener('submit', async function (e) {
+       e.preventDefault();
+       var name = document.getElementById('c_name').value.trim();
+       if (!name) { toast('请填写名称'); return; }
+       var c = {
+         id: 'c_' + Date.now(),
+         type: document.getElementById('c_type').value,
+         name: name,
+         sub: document.getElementById('c_sub').value.trim(),
+         qr: document.getElementById('c_qr').value.trim()
+       };
+       cfg.contacts = cfg.contacts || [];
+       cfg.contacts.push(c);
+       try {
+         await api('/api/admin/config', { method: 'PUT', body: JSON.stringify({ contacts: cfg.contacts }) });
+         renderContactsAdmin();
+         e.target.reset();
+         flash('contactMsg');
+       } catch (ex) { toast('保存失败：' + ex.message); }
+     });
+
+     async function removeContact(id) {
+       cfg.contacts = (cfg.contacts || []).filter(function (c) { return c.id !== id; });
+       try {
+         await api('/api/admin/config', { method: 'PUT', body: JSON.stringify({ contacts: cfg.contacts }) });
+         renderContactsAdmin();
+         toast('已删除');
+       } catch (ex) { toast('删除失败：' + ex.message); }
+     }
+
+     document.getElementById('passForm').addEventListener('submit', async function (e) {
+       e.preventDefault();
+       var cur = document.getElementById('p_cur').value;
+       var n1 = document.getElementById('p_new').value;
+       var n2 = document.getElementById('p_new2').value;
+       var err = document.getElementById('passErr');
+       err.textContent = '';
+       if (n1 !== n2) { err.textContent = '两次输入的新密码不一致'; return; }
+       if (n1.length < 6) { err.textContent = '新密码至少 6 位'; return; }
+       try {
+         await api('/api/admin/password', {
+           method: 'POST',
+           body: JSON.stringify({ current: cur, next: n1 })
+         });
+         flash('passMsg');
+         e.target.reset();
+       } catch (ex) {
+         err.textContent = ex.status === 401 ? '当前密码不正确' : (ex.message || '修改失败');
+       }
+     });
+
+     bootstrap();
+   })();
+   </script>
+ </body>
+ </html>
