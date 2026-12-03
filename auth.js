@@ -60,6 +60,14 @@
           return { ok: true };
         });
       });
+    },
+    // 重置为默认账号 admin / admin123（仅演示方案；生产环境应由服务端强制重置）
+    resetToDefault: function () {
+      return sha256(DEFAULT_USER + ':' + DEFAULT_PASS).then(function (h) {
+        setCred({ user: DEFAULT_USER, hash: h });
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+        return { ok: true, user: DEFAULT_USER, password: DEFAULT_PASS };
+      });
     }
   };
 })();
