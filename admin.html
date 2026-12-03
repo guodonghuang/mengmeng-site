@@ -4,28 +4,39 @@
    <meta charset="UTF-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <meta name="robots" content="noindex, nofollow" />
-   <title>管理后台 · MengMeng Games</title>
+   <title>管理后台 · 素履 SUULY</title>
+   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
    <link rel="preconnect" href="https://fonts.googleapis.com" />
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
    <link rel="stylesheet" href="/styles.css" />
+   <style>
+     .admin-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+     .admin-nav a {
+       border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+       border-radius: 999px; font-size: 13px; padding: 8px 14px; letter-spacing: 0.04em; transition: all 0.15s;
+     }
+     .admin-nav a:hover { border-color: var(--ink-2); color: var(--ink); }
+     .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+     .panel-head h3 { margin-bottom: 0; }
+   </style>
  </head>
  <body>
    <header class="site-header">
      <div class="wrap bar">
-       <a href="/" class="logo"><span class="dot" aria-hidden="true"></span> 管理后台</a>
+       <a href="/" class="logo">素履 <em>SUULY</em> · 管理后台</a>
        <nav class="nav-links">
-         <a href="/" class="admin-link">← 返回首页</a>
+         <a href="/" class="admin-link">返回首页</a>
        </nav>
      </div>
    </header>
 
    <main class="wrap">
      <!-- LOGIN VIEW -->
-     <section id="loginView">
+     <section id="loginView" class="admin-login-wrap">
        <div class="admin-login card">
-         <h2>ADMIN LOGIN</h2>
-         <p class="mono" style="color:var(--color-muted)">登录以配置游戏与联系方式</p>
+         <h2>管理员登录</h2>
+         <p class="muted">登录以配置商城展示内容、商品与联系方式</p>
          <form id="loginForm" class="stack" novalidate>
            <div class="field">
              <label for="user">账号</label>
@@ -37,6 +48,7 @@
            </div>
            <div class="err" id="loginErr" aria-live="polite"></div>
            <button class="btn btn-primary" type="submit">登录</button>
+           <p class="hint">首次使用默认账号 admin / admin123，登录后请修改密码</p>
          </form>
        </div>
      </section>
@@ -45,122 +57,166 @@
      <section id="dashView" style="display:none">
        <div class="topbar">
          <h2>配置中心</h2>
-         <button class="btn btn-danger" id="logoutBtn">退出登录</button>
+         <div class="topbar-actions">
+           <button class="btn" id="resetCfg">恢复默认配置</button>
+           <button class="btn btn-danger" id="logoutBtn">退出登录</button>
+         </div>
        </div>
+
+       <nav class="admin-nav" aria-label="配置区块导航">
+         <a href="#sec-site">网站信息</a>
+         <a href="#sec-hero">主视觉</a>
+         <a href="#sec-slides">轮播</a>
+         <a href="#sec-story">品牌故事</a>
+         <a href="#sec-products">商品</a>
+         <a href="#sec-services">服务</a>
+         <a href="#sec-contacts">联系方式</a>
+         <a href="#sec-pass">修改密码</a>
+       </nav>
+
        <div class="admin-dash">
 
-         <div class="card panel">
-           <h3>网站信息</h3>
+         <!-- 网站信息 -->
+         <div class="card panel" id="sec-site">
+           <div class="panel-head"><h3>网站信息</h3><span class="save-msg" id="siteMsg"></span></div>
            <form id="siteForm" class="stack" novalidate>
              <div class="form-grid">
-               <div class="field">
-                 <label for="s_name">站点名称</label>
-                 <input id="s_name" />
-               </div>
-               <div class="field">
-                 <label for="s_domain">显示域名</label>
-                 <input id="s_domain" />
-               </div>
+               <div class="field"><label for="s_name">品牌名称</label><input id="s_name" /></div>
+               <div class="field"><label for="s_domain">显示域名</label><input id="s_domain" /></div>
              </div>
-             <div class="field">
-               <label for="s_tagline">标语</label>
-               <input id="s_tagline" />
-             </div>
-             <div class="field">
-               <label for="s_copyright">页脚版权文案</label>
-               <input id="s_copyright" />
-             </div>
-             <div class="save-msg" id="siteMsg"></div>
-             <button class="btn btn-primary" type="submit">保存网站信息</button>
+             <div class="field"><label for="s_tagline">标语 / tagline</label><input id="s_tagline" /></div>
+             <div class="field"><label for="s_copyright">页脚版权文案</label><input id="s_copyright" /></div>
+             <div class="form-actions"><button class="btn btn-primary" type="submit">保存</button></div>
            </form>
          </div>
 
-         <div class="card panel">
-           <h3>游戏列表</h3>
-           <div id="gameList"></div>
-           <hr style="border:none;border-top:1px solid var(--color-border);margin:18px 0" />
-           <h3 style="color:var(--color-fg)">添加新游戏</h3>
-           <form id="gameForm" class="stack" novalidate>
+         <!-- 主视觉 Hero -->
+         <div class="card panel" id="sec-hero">
+           <div class="panel-head"><h3>主视觉文案（Hero）</h3><span class="save-msg" id="heroMsg"></span></div>
+           <form id="heroForm" class="stack" novalidate>
+             <div class="form-grid">
+               <div class="field"><label for="h_eyebrow">眉题（eyebrow）</label><input id="h_eyebrow" placeholder="NEW SEASON" /></div>
+               <div class="field"><label for="h_image">主图 URL</label><input id="h_image" placeholder="https://..." /></div>
+             </div>
+             <div class="field"><label for="h_title">主标题</label><input id="h_title" /></div>
+             <div class="field"><label for="h_tagline">副标题 / 标语</label><input id="h_tagline" /></div>
+             <div class="form-actions"><button class="btn btn-primary" type="submit">保存</button></div>
+           </form>
+         </div>
+
+         <!-- 轮播 slides -->
+         <div class="card panel" id="sec-slides">
+           <div class="panel-head"><h3>轮播图</h3><span class="save-msg" id="slideMsg"></span></div>
+           <div id="slideList"></div>
+           <hr class="hr" />
+           <h3 style="color:var(--ink);margin-bottom:14px;">添加轮播图</h3>
+           <form id="slideForm" class="stack" novalidate>
+             <div class="form-grid">
+               <div class="field"><label for="sl_img">图片 URL</label><input id="sl_img" placeholder="https://.../slide.jpg" /></div>
+               <div class="field"><label for="sl_caption">图上文案</label><input id="sl_caption" /></div>
+             </div>
+             <div class="form-actions"><button class="btn btn-primary" type="submit">添加</button></div>
+           </form>
+         </div>
+
+         <!-- 品牌故事 -->
+         <div class="card panel" id="sec-story">
+           <div class="panel-head"><h3>品牌故事</h3><span class="save-msg" id="storyMsg"></span></div>
+           <form id="storyForm" class="stack" novalidate>
+             <div class="field"><label for="st_title">标题</label><input id="st_title" /></div>
+             <div class="field"><label for="st_text">正文</label><textarea id="st_text" rows="4"></textarea></div>
+             <div class="field"><label for="st_img">配图 URL</label><input id="st_img" placeholder="https://..." /></div>
+             <div class="form-actions"><button class="btn btn-primary" type="submit">保存</button></div>
+           </form>
+         </div>
+
+         <!-- 商品 products -->
+         <div class="card panel" id="sec-products">
+           <div class="panel-head"><h3>商品管理</h3><span class="save-msg" id="productMsg"></span></div>
+           <div id="productList"></div>
+           <hr class="hr" />
+           <h3 style="color:var(--ink);margin-bottom:14px;" id="productFormTitle">添加新商品</h3>
+           <form id="productForm" class="stack" novalidate>
+             <div class="form-grid">
+               <div class="field"><label for="p_name">名称</label><input id="p_name" required /></div>
+               <div class="field"><label for="p_price">价格</label><input id="p_price" placeholder="29" /></div>
+             </div>
              <div class="form-grid">
                <div class="field">
-                 <label for="g_emoji">图标（表情或文字）</label>
-                 <input id="g_emoji" placeholder="🎮" />
+                 <label for="p_cat">分类</label>
+                 <select id="p_cat">
+                   <option value="socks">袜子</option>
+                   <option value="underwear">内衣</option>
+                   <option value="both">袜子·内衣</option>
+                 </select>
                </div>
-               <div class="field">
-                 <label for="g_name">名称</label>
-                 <input id="g_name" required />
-               </div>
+               <div class="field"><label for="p_tag">标签（热卖 / 新款）</label><input id="p_tag" /></div>
              </div>
-             <div class="field">
-               <label for="g_desc">描述</label>
-               <input id="g_desc" />
+             <div class="field"><label for="p_img">图片 URL</label><input id="p_img" placeholder="https://..." /></div>
+             <div class="field"><label for="p_desc">描述</label><input id="p_desc" /></div>
+             <input type="hidden" id="p_id" value="" />
+             <div class="form-actions">
+               <button class="btn btn-primary" type="submit">保存商品</button>
+               <button class="btn" type="button" id="pCancelEdit">取消编辑</button>
              </div>
-             <div class="field">
-               <label for="g_url">链接（外部游戏网站）</label>
-               <input id="g_url" placeholder="https://..." />
-               <span class="hint">留空 = 标记为本站内置游戏（如五子棋）</span>
-             </div>
-             <div class="save-msg" id="gameMsg"></div>
-             <button class="btn btn-primary" type="submit">添加游戏</button>
            </form>
          </div>
 
-         <div class="card panel">
-           <h3>联系方式 / 二维码</h3>
+         <!-- 服务 services -->
+         <div class="card panel" id="sec-services">
+           <div class="panel-head"><h3>购物服务项</h3><span class="save-msg" id="serviceMsg"></span></div>
+           <div id="serviceList"></div>
+           <hr class="hr" />
+           <h3 style="color:var(--ink);margin-bottom:14px;">添加服务项</h3>
+           <form id="serviceForm" class="stack" novalidate>
+             <div class="form-grid">
+               <div class="field"><label for="sv_title">标题</label><input id="sv_title" required /></div>
+               <div class="field"><label for="sv_icon">图标（文字 / 符号）</label><input id="sv_icon" placeholder="✓" /></div>
+             </div>
+             <div class="field"><label for="sv_desc">说明</label><input id="sv_desc" /></div>
+             <div class="form-actions"><button class="btn btn-primary" type="submit">添加</button></div>
+           </form>
+         </div>
+
+         <!-- 联系方式 contacts -->
+         <div class="card panel" id="sec-contacts">
+           <div class="panel-head"><h3>联系方式 / 二维码</h3><span class="save-msg" id="contactMsg"></span></div>
            <div id="contactList"></div>
-           <hr style="border:none;border-top:1px solid var(--color-border);margin:18px 0" />
-           <h3 style="color:var(--color-fg)">添加联系方式</h3>
+           <hr class="hr" />
+           <h3 style="color:var(--ink);margin-bottom:14px;">添加联系方式</h3>
            <form id="contactForm" class="stack" novalidate>
              <div class="form-grid">
-               <div class="field">
-                 <label for="c_name">名称</label>
-                 <input id="c_name" required />
-               </div>
-               <div class="field">
-                 <label for="c_sub">副标题</label>
-                 <input id="c_sub" />
-               </div>
-             </div>
-             <div class="field">
-               <label for="c_type">类型</label>
-               <select id="c_type">
-                 <option value="wechat-group">微信群</option>
-                 <option value="wechat-mp">微信公众号</option>
-                 <option value="qq-group">QQ 群</option>
-                 <option value="email">邮箱</option>
-                 <option value="other">其他</option>
-               </select>
-             </div>
-             <div class="field">
-               <label for="c_qr">二维码图片地址（URL）</label>
-               <input id="c_qr" placeholder="https://.../qrcode.png" />
-               <span class="hint">支持图片 URL；留空则显示「待配置」占位</span>
-             </div>
-             <div class="save-msg" id="contactMsg"></div>
-             <button class="btn btn-primary" type="submit">添加联系方式</button>
-           </form>
-         </div>
-
-         <div class="card panel">
-           <h3>修改密码</h3>
-           <form id="passForm" class="stack" novalidate>
-             <div class="field">
-               <label for="p_cur">当前密码</label>
-               <input id="p_cur" type="password" autocomplete="current-password" required />
+               <div class="field"><label for="c_name">名称</label><input id="c_name" required /></div>
+               <div class="field"><label for="c_sub">副标题</label><input id="c_sub" /></div>
              </div>
              <div class="form-grid">
                <div class="field">
-                 <label for="p_new">新密码</label>
-                 <input id="p_new" type="password" autocomplete="new-password" required />
+                 <label for="c_type">类型</label>
+                 <select id="c_type">
+                   <option value="wechat-group">微信群</option>
+                   <option value="wechat-mp">微信公众号</option>
+                   <option value="qq-group">QQ 群</option>
+                   <option value="email">邮箱</option>
+                   <option value="other">其他</option>
+                 </select>
                </div>
-               <div class="field">
-                 <label for="p_new2">确认新密码</label>
-                 <input id="p_new2" type="password" autocomplete="new-password" required />
-               </div>
+               <div class="field"><label for="c_qr">二维码图片地址（URL）</label><input id="c_qr" placeholder="https://.../qrcode.png" /></div>
+             </div>
+             <div class="form-actions"><button class="btn btn-primary" type="submit">添加</button></div>
+           </form>
+         </div>
+
+         <!-- 修改密码 -->
+         <div class="card panel" id="sec-pass">
+           <div class="panel-head"><h3>修改密码</h3><span class="save-msg" id="passMsg"></span></div>
+           <form id="passForm" class="stack" novalidate>
+             <div class="field"><label for="p_cur">当前密码</label><input id="p_cur" type="password" autocomplete="current-password" required /></div>
+             <div class="form-grid">
+               <div class="field"><label for="p_new">新密码</label><input id="p_new" type="password" autocomplete="new-password" required /></div>
+               <div class="field"><label for="p_new2">确认新密码</label><input id="p_new2" type="password" autocomplete="new-password" required /></div>
              </div>
              <div class="err" id="passErr" aria-live="polite"></div>
-             <div class="save-msg" id="passMsg"></div>
-             <button class="btn btn-primary" type="submit">更新密码</button>
+             <div class="form-actions"><button class="btn btn-primary" type="submit">更新密码</button></div>
            </form>
          </div>
 
@@ -168,222 +224,329 @@
      </section>
    </main>
 
-   <script src="/config.js"></script>
+   <script src="/data.js"></script>
+   <script src="/store.js"></script>
+   <script src="/auth.js"></script>
    <script>
    (function () {
-     var API = SiteConfig.apiBase;
-     var TOKEN_KEY = 'mengmeng_admin_token';
+     var store = window.SuulyStore;
+     var auth = window.SuulyAuth;
      var cfg = null;
 
-     function token() { return localStorage.getItem(TOKEN_KEY) || ''; }
-     function setToken(t) { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); }
-
-     async function api(path, opts) {
-       opts = opts || {};
-       opts.headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
-       if (token()) opts.headers.Authorization = 'Bearer ' + token();
-       var res = await fetch(API + path, opts);
-       var data = null;
-       try { data = await res.json(); } catch (e) {}
-       if (!res.ok) {
-         var msg = (data && data.error) ? data.error : ('请求失败 ' + res.status);
-         var err = new Error(msg); err.status = res.status; err.data = data;
-         throw err;
-       }
-       return data;
-     }
-
-     // ---- views ----
      var loginView = document.getElementById('loginView');
      var dashView = document.getElementById('dashView');
 
      function showDash() { loginView.style.display = 'none'; dashView.style.display = 'block'; }
      function showLogin() { dashView.style.display = 'none'; loginView.style.display = 'block'; }
 
-     async function bootstrap() {
-       if (!token()) { showLogin(); return; }
-       try {
-         var res = await fetch(API + '/api/me', { headers: { Authorization: 'Bearer ' + token() } });
-         if (res.status === 401) { setToken(''); showLogin(); return; }
-         cfg = await api('/api/admin/config');
-         populate();
-         showDash();
-       } catch (e) {
-         // API unreachable: show dashboard with fallback data so admin can still prepare edits.
-         cfg = JSON.parse(JSON.stringify(SiteConfig.fallback));
-         populate();
-         showDash();
-         toast('后台接口暂不可用，正在使用本地默认值（保存时会自动重连）');
-       }
+     function toast(msg) {
+       var t = document.createElement('div');
+       t.className = 'toast';
+       t.textContent = msg;
+       document.body.appendChild(t);
+       setTimeout(function () { t.remove(); }, 2400);
+     }
+
+     function flash(id) {
+       var el = document.getElementById(id);
+       if (!el) return;
+       el.textContent = '已保存';
+       el.classList.add('show');
+       setTimeout(function () { el.classList.remove('show'); }, 2000);
      }
 
      function populate() {
-       document.getElementById('s_name').value = cfg.site.name || '';
-       document.getElementById('s_tagline').value = cfg.site.tagline || '';
-       document.getElementById('s_domain').value = cfg.site.domain || '';
-       document.getElementById('s_copyright').value = cfg.site.copyright || '';
-       renderGamesAdmin();
+       var site = cfg.site || {};
+       document.getElementById('s_name').value = site.name || '';
+       document.getElementById('s_tagline').value = site.tagline || '';
+       document.getElementById('s_domain').value = site.domain || '';
+       document.getElementById('s_copyright').value = site.copyright || '';
+
+       var h = cfg.hero || {};
+       document.getElementById('h_eyebrow').value = h.eyebrow || '';
+       document.getElementById('h_title').value = h.title || '';
+       document.getElementById('h_tagline').value = h.tagline || '';
+       document.getElementById('h_image').value = h.image || '';
+
+       document.getElementById('st_title').value = site.storyTitle || '';
+       document.getElementById('st_text').value = site.storyText || '';
+       document.getElementById('st_img').value = (cfg.story && cfg.story.image) || '';
+
+       renderSlidesAdmin();
+       renderProductsAdmin();
+       renderServicesAdmin();
        renderContactsAdmin();
      }
 
-     function renderGamesAdmin() {
-       var box = document.getElementById('gameList');
+     // ---- 轮播 ----
+     function renderSlidesAdmin() {
+       var box = document.getElementById('slideList');
        box.innerHTML = '';
-       (cfg.games || []).forEach(function (g) {
+       (cfg.slides || []).forEach(function (s) {
          var row = document.createElement('div');
          row.className = 'list-row';
-         var isBuiltin = !g.url;
          row.innerHTML =
-           '<div class="ic" aria-hidden="true">' + (g.emoji || '🎮') + '</div>' +
+           '<div class="thumb"><img src="' + escAttr(s.img) + '" alt="' + escAttr(s.caption || '轮播图') + '"/></div>' +
            '<div class="meta"><span class="t"></span><span class="u"></span></div>' +
-           '<div class="act"><button class="del" data-id="' + g.id + '">删除</button></div>';
-         row.querySelector('.t').textContent = g.name;
-         row.querySelector('.u').textContent = isBuiltin ? '内置游戏' : g.url;
-         if (isBuiltin) row.querySelector('.del').style.display = 'none';
+           '<div class="act"><button class="del">删除</button></div>';
+         row.querySelector('.t').textContent = s.caption || '（无文案）';
+         row.querySelector('.u').textContent = s.img || '';
          row.querySelector('.del').onclick = function () {
-           if (confirm('确定删除游戏「' + g.name + '」？')) removeGame(g.id);
+           if (!confirm('确定删除该轮播图？')) return;
+           cfg.slides = (cfg.slides || []).filter(function (x) { return x.id !== s.id; });
+           store.save(cfg); renderSlidesAdmin(); flash('slideMsg'); toast('已删除');
          };
          box.appendChild(row);
        });
+       if (!(cfg.slides || []).length) box.innerHTML = '<p class="muted">暂无轮播图。</p>';
      }
 
+     document.getElementById('slideForm').addEventListener('submit', function (e) {
+       e.preventDefault();
+       var img = document.getElementById('sl_img').value.trim();
+       if (!img) { toast('请填写图片 URL'); return; }
+       cfg.slides = cfg.slides || [];
+       cfg.slides.push({ id: 'sl_' + Date.now(), img: img, caption: document.getElementById('sl_caption').value.trim() });
+       store.save(cfg);
+       renderSlidesAdmin();
+       e.target.reset();
+       flash('slideMsg');
+     });
+
+     // ---- 品牌故事 ----
+     document.getElementById('storyForm').addEventListener('submit', function (e) {
+       e.preventDefault();
+       cfg.site = cfg.site || {};
+       cfg.site.storyTitle = document.getElementById('st_title').value.trim();
+       cfg.site.storyText = document.getElementById('st_text').value.trim();
+       cfg.story = cfg.story || {};
+       cfg.story.image = document.getElementById('st_img').value.trim();
+       store.save(cfg);
+       flash('storyMsg');
+       toast('品牌故事已保存');
+     });
+
+     // ---- 商品 ----
+     function renderProductsAdmin() {
+       var box = document.getElementById('productList');
+       box.innerHTML = '';
+       (cfg.products || []).forEach(function (p) {
+         var row = document.createElement('div');
+         row.className = 'list-row';
+         row.innerHTML =
+           '<div class="thumb"><img src="' + escAttr(p.img) + '" alt="' + escAttr(p.name) + '"/></div>' +
+           '<div class="meta"><span class="t"></span><span class="u"></span></div>' +
+           '<div class="act"><button class="edit">编辑</button><button class="del">删除</button></div>';
+         row.querySelector('.t').textContent = p.name;
+         var catLabel = { socks: '袜子', underwear: '内衣', both: '袜子·内衣' }[p.cat] || p.cat || '';
+         row.querySelector('.u').textContent = '¥' + p.price + ' · ' + catLabel + (p.tag ? ' · ' + p.tag : '');
+         row.querySelector('.edit').onclick = function () { editProduct(p); };
+         row.querySelector('.del').onclick = function () {
+           if (!confirm('确定删除商品「' + p.name + '」？')) return;
+           cfg.products = (cfg.products || []).filter(function (x) { return x.id !== p.id; });
+           store.save(cfg); renderProductsAdmin(); flash('productMsg'); toast('已删除');
+         };
+         box.appendChild(row);
+       });
+       if (!(cfg.products || []).length) box.innerHTML = '<p class="muted">暂无商品。</p>';
+     }
+
+     function editProduct(p) {
+       document.getElementById('p_id').value = p.id;
+       document.getElementById('p_name').value = p.name || '';
+       document.getElementById('p_price').value = p.price || '';
+       document.getElementById('p_cat').value = p.cat || 'socks';
+       document.getElementById('p_tag').value = p.tag || '';
+       document.getElementById('p_img').value = p.img || '';
+       document.getElementById('p_desc').value = p.desc || '';
+       document.getElementById('productFormTitle').textContent = '编辑「' + p.name + '」';
+       document.getElementById('productForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+       toast('正在编辑「' + p.name + '」，修改后点保存');
+     }
+
+     document.getElementById('pCancelEdit').onclick = function () {
+       document.getElementById('productForm').reset();
+       document.getElementById('p_id').value = '';
+       document.getElementById('productFormTitle').textContent = '添加新商品';
+     };
+
+     document.getElementById('productForm').addEventListener('submit', function (e) {
+       e.preventDefault();
+       var name = document.getElementById('p_name').value.trim();
+       var price = document.getElementById('p_price').value.trim();
+       var img = document.getElementById('p_img').value.trim();
+       if (!name || !price || !img) { toast('请填写名称、价格、图片 URL'); return; }
+       var id = document.getElementById('p_id').value;
+       cfg.products = cfg.products || [];
+       var item = {
+         id: id || 'p_' + Date.now(),
+         name: name, price: price,
+         cat: document.getElementById('p_cat').value,
+         tag: document.getElementById('p_tag').value.trim(),
+         img: img,
+         desc: document.getElementById('p_desc').value.trim()
+       };
+       if (id) {
+         cfg.products = cfg.products.map(function (x) { return x.id === id ? item : x; });
+       } else {
+         cfg.products.push(item);
+       }
+       store.save(cfg);
+       renderProductsAdmin();
+       document.getElementById('productForm').reset();
+       document.getElementById('p_id').value = '';
+       document.getElementById('productFormTitle').textContent = '添加新商品';
+       flash('productMsg');
+     });
+
+     // ---- 服务项 ----
+     function renderServicesAdmin() {
+       var box = document.getElementById('serviceList');
+       box.innerHTML = '';
+       (cfg.services || []).forEach(function (s) {
+         var row = document.createElement('div');
+         row.className = 'list-row';
+         row.innerHTML =
+           '<div class="ic" aria-hidden="true">' + esc(s.icon || '✓') + '</div>' +
+           '<div class="meta"><span class="t"></span><span class="u"></span></div>' +
+           '<div class="act"><button class="del">删除</button></div>';
+         row.querySelector('.t').textContent = s.title;
+         row.querySelector('.u').textContent = s.desc || '';
+         row.querySelector('.del').onclick = function () {
+           if (!confirm('确定删除「' + s.title + '」？')) return;
+           cfg.services = (cfg.services || []).filter(function (x) { return x.id !== s.id; });
+           store.save(cfg);
+           renderServicesAdmin();
+           toast('已删除');
+         };
+         box.appendChild(row);
+       });
+       if (!(cfg.services || []).length) box.innerHTML = '<p class="muted">暂无服务项。</p>';
+     }
+
+     document.getElementById('serviceForm').addEventListener('submit', function (e) {
+       e.preventDefault();
+       var title = document.getElementById('sv_title').value.trim();
+       if (!title) { toast('请填写标题'); return; }
+       cfg.services = cfg.services || [];
+       cfg.services.push({
+         id: 'sv_' + Date.now(),
+         title: title,
+         icon: document.getElementById('sv_icon').value.trim() || '✓',
+         desc: document.getElementById('sv_desc').value.trim()
+       });
+       store.save(cfg);
+       renderServicesAdmin();
+       e.target.reset();
+       flash('serviceMsg');
+     });
+
+     // ---- 联系方式 ----
      function renderContactsAdmin() {
        var box = document.getElementById('contactList');
        box.innerHTML = '';
        (cfg.contacts || []).forEach(function (c) {
          var row = document.createElement('div');
          row.className = 'list-row';
-         var typeLabel = { 'wechat-group': '微信群', 'wechat-mp': '公众号', 'qq-group': 'QQ群', 'email': '邮箱', 'other': '其他' }[c.type] || c.type || '';
          row.innerHTML =
-           '<div class="ic" aria-hidden="true">📱</div>' +
+           '<div class="ic" aria-hidden="true">✆</div>' +
            '<div class="meta"><span class="t"></span><span class="u"></span></div>' +
-           '<div class="act"><button class="del" data-id="' + c.id + '">删除</button></div>';
+           '<div class="act"><button class="del">删除</button></div>';
          row.querySelector('.t').textContent = c.name;
-         row.querySelector('.u').textContent = typeLabel + (c.qr ? ' · 已配图' : ' · 待配图');
+         row.querySelector('.u').textContent = (c.sub || '') + (c.qr ? ' · 已配图' : ' · 待配图');
          row.querySelector('.del').onclick = function () {
-           if (confirm('确定删除「' + c.name + '」？')) removeContact(c.id);
+           if (!confirm('确定删除「' + c.name + '」？')) return;
+           cfg.contacts = (cfg.contacts || []).filter(function (x) { return x.id !== c.id; });
+           store.save(cfg);
+           renderContactsAdmin();
+           toast('已删除');
          };
          box.appendChild(row);
        });
+       if (!(cfg.contacts || []).length) box.innerHTML = '<p class="muted">暂无联系方式。</p>';
      }
 
-     // ---- login ----
-     document.getElementById('loginForm').addEventListener('submit', async function (e) {
-       e.preventDefault();
-       var err = document.getElementById('loginErr');
-       err.textContent = '';
-       var user = document.getElementById('user').value.trim();
-       var pass = document.getElementById('pass').value;
-       try {
-         var data = await api('/api/admin/login', {
-           method: 'POST',
-           body: JSON.stringify({ username: user, password: pass })
-         });
-         setToken(data.token);
-         toast('登录成功');
-         await loadAdminConfig();
-         showDash();
-       } catch (ex) {
-         err.textContent = ex.status === 401 ? '账号或密码错误' : (ex.message || '登录失败');
-       }
-     });
-
-     async function loadAdminConfig() {
-       try { cfg = await api('/api/admin/config'); }
-       catch (e) { cfg = JSON.parse(JSON.stringify(SiteConfig.fallback)); toast('接口不可用，使用默认值'); }
-       populate();
-     }
-
-     document.getElementById('logoutBtn').onclick = async function () {
-       try { await api('/api/admin/logout', { method: 'POST' }); } catch (e) {}
-       setToken('');
-       showLogin();
-       toast('已退出');
-     };
-
-     // ---- save helpers ----
-     function flash(id, ok) {
-       var el = document.getElementById(id);
-       el.textContent = ok ? '✓ 已保存' : '';
-       el.classList.add('show');
-       setTimeout(function () { el.classList.remove('show'); }, 2000);
-     }
-
-     document.getElementById('siteForm').addEventListener('submit', async function (e) {
-       e.preventDefault();
-       cfg.site = {
-         name: document.getElementById('s_name').value.trim() || 'MengMeng Games',
-         tagline: document.getElementById('s_tagline').value.trim(),
-         domain: document.getElementById('s_domain').value.trim(),
-         copyright: document.getElementById('s_copyright').value.trim()
-       };
-       try { await api('/api/admin/config', { method: 'PUT', body: JSON.stringify({ site: cfg.site }) }); flash('siteMsg'); }
-       catch (ex) { toast('保存失败：' + ex.message); }
-     });
-
-     document.getElementById('gameForm').addEventListener('submit', async function (e) {
-       e.preventDefault();
-       var name = document.getElementById('g_name').value.trim();
-       if (!name) { toast('请填写游戏名称'); return; }
-       var url = document.getElementById('g_url').value.trim();
-       var g = {
-         id: 'g_' + Date.now(),
-         kind: url ? 'url' : 'builtin',
-         emoji: document.getElementById('g_emoji').value.trim() || '🎮',
-         name: name,
-         desc: document.getElementById('g_desc').value.trim(),
-       };
-       if (url) g.url = url; else g.builtin = true;
-       cfg.games = cfg.games || [];
-       cfg.games.push(g);
-       try {
-         await api('/api/admin/config', { method: 'PUT', body: JSON.stringify({ games: cfg.games }) });
-         renderGamesAdmin();
-         e.target.reset();
-         flash('gameMsg');
-       } catch (ex) { toast('保存失败：' + ex.message); }
-     });
-
-     async function removeGame(id) {
-       cfg.games = (cfg.games || []).filter(function (g) { return g.id !== id; });
-       try {
-         await api('/api/admin/config', { method: 'PUT', body: JSON.stringify({ games: cfg.games }) });
-         renderGamesAdmin();
-         toast('已删除');
-       } catch (ex) { toast('删除失败：' + ex.message); }
-     }
-
-     document.getElementById('contactForm').addEventListener('submit', async function (e) {
+     document.getElementById('contactForm').addEventListener('submit', function (e) {
        e.preventDefault();
        var name = document.getElementById('c_name').value.trim();
        if (!name) { toast('请填写名称'); return; }
-       var c = {
+       cfg.contacts = cfg.contacts || [];
+       cfg.contacts.push({
          id: 'c_' + Date.now(),
          type: document.getElementById('c_type').value,
          name: name,
          sub: document.getElementById('c_sub').value.trim(),
          qr: document.getElementById('c_qr').value.trim()
-       };
-       cfg.contacts = cfg.contacts || [];
-       cfg.contacts.push(c);
-       try {
-         await api('/api/admin/config', { method: 'PUT', body: JSON.stringify({ contacts: cfg.contacts }) });
-         renderContactsAdmin();
-         e.target.reset();
-         flash('contactMsg');
-       } catch (ex) { toast('保存失败：' + ex.message); }
+       });
+       store.save(cfg);
+       renderContactsAdmin();
+       e.target.reset();
+       flash('contactMsg');
      });
 
-     async function removeContact(id) {
-       cfg.contacts = (cfg.contacts || []).filter(function (c) { return c.id !== id; });
-       try {
-         await api('/api/admin/config', { method: 'PUT', body: JSON.stringify({ contacts: cfg.contacts }) });
-         renderContactsAdmin();
-         toast('已删除');
-       } catch (ex) { toast('删除失败：' + ex.message); }
-     }
+     // ---- 网站信息 / Hero 保存 ----
+     document.getElementById('siteForm').addEventListener('submit', function (e) {
+       e.preventDefault();
+       cfg.site = cfg.site || {};
+       cfg.site.name = document.getElementById('s_name').value.trim() || '素履 SUULY';
+       cfg.site.tagline = document.getElementById('s_tagline').value.trim();
+       cfg.site.domain = document.getElementById('s_domain').value.trim();
+       cfg.site.copyright = document.getElementById('s_copyright').value.trim();
+       store.save(cfg);
+       flash('siteMsg');
+       toast('网站信息已保存');
+     });
 
-     document.getElementById('passForm').addEventListener('submit', async function (e) {
+     document.getElementById('heroForm').addEventListener('submit', function (e) {
+       e.preventDefault();
+       cfg.hero = cfg.hero || {};
+       cfg.hero.eyebrow = document.getElementById('h_eyebrow').value.trim();
+       cfg.hero.title = document.getElementById('h_title').value.trim();
+       cfg.hero.tagline = document.getElementById('h_tagline').value.trim();
+       cfg.hero.image = document.getElementById('h_image').value.trim();
+       store.save(cfg);
+       flash('heroMsg');
+       toast('主视觉文案已保存');
+     });
+
+     // ---- 登录 / 退出 ----
+     document.getElementById('loginForm').addEventListener('submit', function (e) {
+       e.preventDefault();
+       var err = document.getElementById('loginErr');
+       err.textContent = '';
+       var user = document.getElementById('user').value.trim();
+       var pass = document.getElementById('pass').value;
+       var btn = e.target.querySelector('button[type=submit]');
+       btn.disabled = true;
+       auth.login(user, pass).then(function (ok) {
+         btn.disabled = false;
+         if (ok) {
+           toast('登录成功');
+           cfg = store.load();
+           populate();
+           showDash();
+           document.getElementById('loginForm').reset();
+         } else {
+           err.textContent = '账号或密码错误';
+         }
+       });
+     });
+
+     document.getElementById('logoutBtn').onclick = function () {
+       auth.logout();
+       showLogin();
+       toast('已退出');
+     };
+
+     document.getElementById('resetCfg').onclick = function () {
+       if (!confirm('确定恢复出厂默认配置？将覆盖当前所有自定义内容。')) return;
+       cfg = store.reset();
+       populate();
+       toast('已恢复默认配置');
+     };
+
+     // ---- 修改密码 ----
+     document.getElementById('passForm').addEventListener('submit', function (e) {
        e.preventDefault();
        var cur = document.getElementById('p_cur').value;
        var n1 = document.getElementById('p_new').value;
@@ -392,535 +555,35 @@
        err.textContent = '';
        if (n1 !== n2) { err.textContent = '两次输入的新密码不一致'; return; }
        if (n1.length < 6) { err.textContent = '新密码至少 6 位'; return; }
-       try {
-         await api('/api/admin/password', {
-           method: 'POST',
-           body: JSON.stringify({ current: cur, next: n1 })
-         });
-         flash('passMsg');
-         e.target.reset();
-       } catch (ex) {
-         err.textContent = ex.status === 401 ? '当前密码不正确' : (ex.message || '修改失败');
-       }
+       auth.changePassword(cur, n1).then(function (res) {
+         if (res.ok) {
+           flash('passMsg');
+           document.getElementById('passForm').reset();
+           toast('密码已更新，下次登录请使用新密码');
+         } else {
+           err.textContent = res.reason || '修改失败';
+         }
+       });
      });
 
+     function esc(s) {
+       return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+       });
+     }
+     function escAttr(s) { return esc(s); }
+
+     function bootstrap() {
+       if (auth.isLoggedIn()) {
+         cfg = store.load();
+         populate();
+         showDash();
+       } else {
+         showLogin();
+       }
+     }
      bootstrap();
    })();
    </script>
  </body>
  </html>
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>管理后台 · 素履 SUULY</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="stylesheet" href="/styles.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="wrap bar">
-      <a href="/" class="logo">素履 <em>SUULY</em> · 管理后台</a>
-      <nav class="nav-links">
-        <a href="/">← 返回首页</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <!-- LOGIN VIEW -->
-    <section id="loginView" class="admin-login-wrap">
-      <div class="admin-login card">
-        <h2>管理员登录</h2>
-        <p class="muted">登录以配置商城展示内容、商品与联系方式</p>
-        <form id="loginForm" class="stack" novalidate>
-          <div class="field">
-            <label for="user">账号</label>
-            <input id="user" name="user" autocomplete="username" placeholder="admin" />
-          </div>
-          <div class="field">
-            <label for="pass">密码</label>
-            <input id="pass" name="pass" type="password" autocomplete="current-password" placeholder="••••••" />
-          </div>
-          <div class="err" id="loginErr" aria-live="polite"></div>
-          <button class="btn btn-primary" type="submit">登录</button>
-          <p class="hint">首次使用默认账号 admin / admin123，登录后请修改密码</p>
-        </form>
-      </div>
-    </section>
-
-    <!-- DASHBOARD VIEW -->
-    <section id="dashView" style="display:none">
-      <div class="topbar">
-        <h2>配置中心</h2>
-        <div class="topbar-actions">
-          <button class="btn" id="resetCfg">恢复默认配置</button>
-          <button class="btn btn-danger" id="logoutBtn">退出登录</button>
-        </div>
-      </div>
-      <div class="admin-dash">
-        <!-- 网站信息 -->
-        <div class="card panel">
-          <h3>网站信息</h3>
-          <form id="siteForm" class="stack" novalidate>
-            <div class="form-grid">
-              <div class="field"><label for="s_name">品牌名称</label><input id="s_name" /></div>
-              <div class="field"><label for="s_domain">显示域名</label><input id="s_domain" /></div>
-            </div>
-            <div class="field"><label for="s_tagline">主视觉标语</label><input id="s_tagline" /></div>
-            <div class="field"><label for="s_story_title">品牌故事标题</label><input id="s_story_title" /></div>
-            <div class="field"><label for="s_story_text">品牌故事文案</label><textarea id="s_story_text" rows="3"></textarea></div>
-            <div class="field"><label for="s_copyright">页脚版权文案</label><input id="s_copyright" /></div>
-            <div class="save-msg" id="siteMsg"></div>
-            <button class="btn btn-primary" type="submit">保存网站信息</button>
-          </form>
-        </div>
-
-        <!-- 轮播图 -->
-        <div class="card panel">
-          <h3>轮播图（首页展示）</h3>
-          <div id="slideList"></div>
-          <hr class="hr" />
-          <form id="slideForm" class="stack" novalidate>
-            <h3 class="sub">添加轮播图</h3>
-            <div class="form-grid">
-              <div class="field"><label for="i_img">图片 URL</label><input id="i_img" placeholder="https://..." required /></div>
-              <div class="field"><label for="i_cap">图片说明</label><input id="i_cap" /></div>
-            </div>
-            <div class="save-msg" id="slideMsg"></div>
-            <button class="btn btn-primary" type="submit">添加轮播图</button>
-          </form>
-        </div>
-
-        <!-- 商品管理 -->
-        <div class="card panel">
-          <h3>商品管理（图文配置）</h3>
-          <div id="productList"></div>
-          <hr class="hr" />
-          <form id="productForm" class="stack" novalidate>
-            <h3 class="sub">添加 / 编辑商品</h3>
-            <input type="hidden" id="p_id" />
-            <div class="form-grid">
-              <div class="field"><label for="p_name">名称 *</label><input id="p_name" required /></div>
-              <div class="field"><label for="p_price">价格（¥）*</label><input id="p_price" inputmode="decimal" required /></div>
-            </div>
-            <div class="form-grid">
-              <div class="field"><label for="p_cat">分类</label>
-                <select id="p_cat">
-                  <option value="socks">袜子</option>
-                  <option value="underwear">内衣</option>
-                  <option value="both">袜子·内衣</option>
-                </select>
-              </div>
-              <div class="field"><label for="p_tag">标签</label><input id="p_tag" placeholder="如：新款 / 热卖" /></div>
-            </div>
-            <div class="field"><label for="p_img">图片 URL *</label><input id="p_img" placeholder="https://..." required /></div>
-            <div class="field"><label for="p_desc">描述</label><input id="p_desc" /></div>
-            <div class="save-msg" id="productMsg"></div>
-            <div class="form-actions">
-              <button class="btn btn-primary" type="submit">保存商品</button>
-              <button class="btn" type="button" id="pCancelEdit">取消编辑</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- 服务说明 -->
-        <div class="card panel">
-          <h3>服务说明（首页「购物服务」）</h3>
-          <div id="serviceList"></div>
-          <hr class="hr" />
-          <form id="serviceForm" class="stack" novalidate>
-            <h3 class="sub">添加服务项</h3>
-            <div class="form-grid">
-              <div class="field"><label for="sv_title">标题 *</label><input id="sv_title" required /></div>
-              <div class="field"><label for="sv_icon">图标</label><input id="sv_icon" placeholder="如：🚚" /></div>
-            </div>
-            <div class="field"><label for="sv_desc">说明</label><input id="sv_desc" /></div>
-            <div class="save-msg" id="serviceMsg"></div>
-            <button class="btn btn-primary" type="submit">添加服务项</button>
-          </form>
-        </div>
-
-        <!-- 联系方式 -->
-        <div class="card panel">
-          <h3>联系方式 / 二维码</h3>
-          <div id="contactList"></div>
-          <hr class="hr" />
-          <form id="contactForm" class="stack" novalidate>
-            <h3 class="sub">添加联系方式</h3>
-            <div class="form-grid">
-              <div class="field"><label for="c_name">名称 *</label><input id="c_name" required /></div>
-              <div class="field"><label for="c_sub">副标题</label><input id="c_sub" /></div>
-            </div>
-            <div class="form-grid">
-              <div class="field"><label for="c_type">类型</label>
-                <select id="c_type">
-                  <option value="wechat-group">微信群</option>
-                  <option value="wechat-mp">微信公众号</option>
-                  <option value="email">邮箱</option>
-                  <option value="other">其他</option>
-                </select>
-              </div>
-              <div class="field"><label for="c_qr">二维码图片地址（URL）</label><input id="c_qr" placeholder="https://... 留空显示占位" /></div>
-            </div>
-            <div class="save-msg" id="contactMsg"></div>
-            <button class="btn btn-primary" type="submit">添加联系方式</button>
-          </form>
-        </div>
-
-        <!-- 修改密码 -->
-        <div class="card panel">
-          <h3>修改密码</h3>
-          <form id="passForm" class="stack" novalidate>
-            <div class="field"><label for="p_cur">当前密码</label><input id="p_cur" type="password" autocomplete="current-password" required /></div>
-            <div class="form-grid">
-              <div class="field"><label for="p_new">新密码</label><input id="p_new" type="password" autocomplete="new-password" required /></div>
-              <div class="field"><label for="p_new2">确认新密码</label><input id="p_new2" type="password" autocomplete="new-password" required /></div>
-            </div>
-            <div class="err" id="passErr" aria-live="polite"></div>
-            <div class="save-msg" id="passMsg"></div>
-            <button class="btn btn-primary" type="submit">更新密码</button>
-            <p class="hint">密码以 SHA-256 散列形式保存在浏览器本地（localStorage），仅本地演示方案</p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script src="/data.js"></script>
-  <script src="/store.js"></script>
-  <script src="/auth.js"></script>
-  <script>
-  (function () {
-    var cfg = null;
-    var TOKEN_KEY = 'suuly_admin_session';
-
-    // ---- views ----
-    var loginView = document.getElementById('loginView');
-    var dashView = document.getElementById('dashView');
-    function showDash() { loginView.style.display = 'none'; dashView.style.display = 'block'; }
-    function showLogin() { dashView.style.display = 'none'; loginView.style.display = 'block'; }
-    function toast(msg) {
-      var t = document.createElement('div');
-      t.className = 'toast'; t.textContent = msg;
-      document.body.appendChild(t);
-      setTimeout(function () { t.remove(); }, 2600);
-    }
-
-    var cfgStore = window.SuulyStore;
-    var auth = window.SuulyAuth;
-
-    function bootstrap() {
-      if (!auth.isLoggedIn()) { showLogin(); return; }
-      cfg = cfgStore.load();
-      populate();
-      showDash();
-    }
-
-    function populate() {
-      document.getElementById('s_name').value = cfg.site.name || '';
-      document.getElementById('s_tagline').value = cfg.site.tagline || '';
-      document.getElementById('s_domain').value = cfg.site.domain || '';
-      document.getElementById('s_story_title').value = cfg.site.storyTitle || '';
-      document.getElementById('s_story_text').value = cfg.site.storyText || '';
-      document.getElementById('s_copyright').value = cfg.site.copyright || '';
-      renderSlides();
-      renderProductsAdmin();
-      renderServicesAdmin();
-      renderContactsAdmin();
-    }
-
-    function saveAndRefresh(patchKey, listKey) {
-      try {
-        cfg = cfgStore.load();
-        cfgStore.save(cfg);
-        populate();
-      } catch (ex) { toast('保存失败：' + ex.message); }
-    }
-
-    function flash(id) {
-      var el = document.getElementById(id);
-      el.textContent = '✓ 已保存';
-      el.classList.add('show');
-      setTimeout(function () { el.classList.remove('show'); }, 2000);
-    }
-
-    // ---- 网站信息 ----
-    document.getElementById('siteForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      cfg = cfgStore.load();
-      cfg.site = {
-        name: document.getElementById('s_name').value.trim() || '素履 SUULY',
-        tagline: document.getElementById('s_tagline').value.trim(),
-        domain: document.getElementById('s_domain').value.trim(),
-        storyTitle: document.getElementById('s_story_title').value.trim(),
-        storyText: document.getElementById('s_story_text').value.trim(),
-        copyright: document.getElementById('s_copyright').value.trim()
-      };
-      cfgStore.save(cfg);
-      flash('siteMsg');
-    });
-
-    // ---- 轮播图 ----
-    function renderSlides() {
-      var box = document.getElementById('slideList');
-      box.innerHTML = '';
-      (cfg.slides || []).forEach(function (s) {
-        var row = document.createElement('div');
-        row.className = 'list-row';
-        row.innerHTML =
-          '<div class="thumb"><img src="' + esc(s.img) + '" alt="" loading="lazy" /></div>' +
-          '<div class="meta"><span class="t"></span><span class="u"></span></div>' +
-          '<div class="act"><button class="del" data-id="' + s.id + '">删除</button></div>';
-        row.querySelector('.t').textContent = s.caption || '(无说明)';
-        row.querySelector('.u').textContent = s.img;
-        row.querySelector('.del').onclick = function () {
-          if (!confirm('确定删除这张轮播图？')) return;
-          cfg.slides = cfg.slides.filter(function (x) { return x.id !== s.id; });
-          cfgStore.save(cfg);
-          renderSlides();
-          toast('已删除');
-        };
-        box.appendChild(row);
-      });
-      if (!(cfg.slides || []).length) box.innerHTML = '<p class="muted">暂无轮播图，请先添加。</p>';
-    }
-
-    document.getElementById('slideForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var img = document.getElementById('i_img').value.trim();
-      if (!img) { toast('请填写图片 URL'); return; }
-      cfg = cfgStore.load();
-      cfg.slides = cfg.slides || [];
-      cfg.slides.push({ id: 'i_' + Date.now(), img: img, caption: document.getElementById('i_cap').value.trim() });
-      cfgStore.save(cfg);
-      renderSlides();
-      e.target.reset();
-      flash('slideMsg');
-    });
-
-    // ---- 商品 ----
-    function renderProductsAdmin() {
-      var box = document.getElementById('productList');
-      box.innerHTML = '';
-      (cfg.products || []).forEach(function (p) {
-        var row = document.createElement('div');
-        row.className = 'list-row';
-        row.innerHTML =
-          '<div class="thumb"><img src="' + esc(p.img) + '" alt="" loading="lazy" /></div>' +
-          '<div class="meta"><span class="t"></span><span class="u"></span></div>' +
-          '<div class="act">' +
-            '<button class="edit" data-id="' + p.id + '">编辑</button>' +
-            '<button class="del" data-id="' + p.id + '">删除</button></div>';
-        row.querySelector('.t').textContent = p.name + ' · ¥' + p.price;
-        row.querySelector('.u').textContent = p.cat + (p.tag ? ' · ' + p.tag : '');
-        row.querySelector('.edit').onclick = function () { startEditProduct(p); };
-        row.querySelector('.del').onclick = function () {
-          if (!confirm('确定删除「' + p.name + '」？')) return;
-          cfg.products = cfg.products.filter(function (x) { return x.id !== p.id; });
-          cfgStore.save(cfg);
-          renderProductsAdmin();
-          toast('已删除');
-        };
-        box.appendChild(row);
-      });
-      if (!(cfg.products || []).length) box.innerHTML = '<p class="muted">暂无商品，请先添加。</p>';
-    }
-
-    function startEditProduct(p) {
-      document.getElementById('p_id').value = p.id;
-      document.getElementById('p_name').value = p.name || '';
-      document.getElementById('p_price').value = p.price || '';
-      document.getElementById('p_cat').value = p.cat || 'socks';
-      document.getElementById('p_tag').value = p.tag || '';
-      document.getElementById('p_img').value = p.img || '';
-      document.getElementById('p_desc').value = p.desc || '';
-      toast('正在编辑「' + p.name + '」，修改后点保存');
-    }
-
-    document.getElementById('pCancelEdit').onclick = function () {
-      document.getElementById('productForm').reset();
-      document.getElementById('p_id').value = '';
-    };
-
-    document.getElementById('productForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = document.getElementById('p_name').value.trim();
-      var price = document.getElementById('p_price').value.trim();
-      var img = document.getElementById('p_img').value.trim();
-      if (!name || !price || !img) { toast('请填写名称、价格、图片 URL'); return; }
-      var id = document.getElementById('p_id').value;
-      cfg = cfgStore.load();
-      cfg.products = cfg.products || [];
-      var item = {
-        id: id || 'p_' + Date.now(),
-        name: name, price: price,
-        cat: document.getElementById('p_cat').value,
-        tag: document.getElementById('p_tag').value.trim(),
-        img: img,
-        desc: document.getElementById('p_desc').value.trim()
-      };
-      if (id) {
-        cfg.products = cfg.products.map(function (x) { return x.id === id ? item : x; });
-      } else {
-        cfg.products.push(item);
-      }
-      cfgStore.save(cfg);
-      renderProductsAdmin();
-      document.getElementById('productForm').reset();
-      flash('productMsg');
-    });
-
-    // ---- 服务项 ----
-    function renderServicesAdmin() {
-      var box = document.getElementById('serviceList');
-      box.innerHTML = '';
-      (cfg.services || []).forEach(function (s) {
-        var row = document.createElement('div');
-        row.className = 'list-row';
-        row.innerHTML =
-          '<div class="ic" aria-hidden="true">' + (s.icon || '✓') + '</div>' +
-          '<div class="meta"><span class="t"></span><span class="u"></span></div>' +
-          '<div class="act"><button class="del" data-id="' + s.id + '">删除</button></div>';
-        row.querySelector('.t').textContent = s.title;
-        row.querySelector('.u').textContent = s.desc || '';
-        row.querySelector('.del').onclick = function () {
-          if (!confirm('确定删除「' + s.title + '」？')) return;
-          cfg.services = cfg.services.filter(function (x) { return x.id !== s.id; });
-          cfgStore.save(cfg);
-          renderServicesAdmin();
-          toast('已删除');
-        };
-        box.appendChild(row);
-      });
-      if (!(cfg.services || []).length) box.innerHTML = '<p class="muted">暂无服务项。</p>';
-    }
-
-    document.getElementById('serviceForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var title = document.getElementById('sv_title').value.trim();
-      if (!title) { toast('请填写标题'); return; }
-      cfg = cfgStore.load();
-      cfg.services = cfg.services || [];
-      cfg.services.push({
-        id: 'sv_' + Date.now(),
-        title: title,
-        icon: document.getElementById('sv_icon').value.trim() || '✓',
-        desc: document.getElementById('sv_desc').value.trim()
-      });
-      cfgStore.save(cfg);
-      renderServicesAdmin();
-      e.target.reset();
-      flash('serviceMsg');
-    });
-
-    // ---- 联系方式 ----
-    function renderContactsAdmin() {
-      var box = document.getElementById('contactList');
-      box.innerHTML = '';
-      (cfg.contacts || []).forEach(function (c) {
-        var row = document.createElement('div');
-        row.className = 'list-row';
-        row.innerHTML =
-          '<div class="ic" aria-hidden="true">📱</div>' +
-          '<div class="meta"><span class="t"></span><span class="u"></span></div>' +
-          '<div class="act"><button class="del" data-id="' + c.id + '">删除</button></div>';
-        row.querySelector('.t').textContent = c.name;
-        row.querySelector('.u').textContent = (c.sub || '') + (c.qr ? ' · 已配图' : ' · 待配图');
-        row.querySelector('.del').onclick = function () {
-          if (!confirm('确定删除「' + c.name + '」？')) return;
-          cfg.contacts = cfg.contacts.filter(function (x) { return x.id !== c.id; });
-          cfgStore.save(cfg);
-          renderContactsAdmin();
-          toast('已删除');
-        };
-        box.appendChild(row);
-      });
-      if (!(cfg.contacts || []).length) box.innerHTML = '<p class="muted">暂无联系方式。</p>';
-    }
-
-    document.getElementById('contactForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = document.getElementById('c_name').value.trim();
-      if (!name) { toast('请填写名称'); return; }
-      cfg = cfgStore.load();
-      cfg.contacts = cfg.contacts || [];
-      cfg.contacts.push({
-        id: 'c_' + Date.now(),
-        type: document.getElementById('c_type').value,
-        name: name,
-        sub: document.getElementById('c_sub').value.trim(),
-        qr: document.getElementById('c_qr').value.trim()
-      });
-      cfgStore.save(cfg);
-      renderContactsAdmin();
-      e.target.reset();
-      flash('contactMsg');
-    });
-
-    // ---- 登录 / 退出 ----
-    document.getElementById('loginForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var err = document.getElementById('loginErr');
-      err.textContent = '';
-      var user = document.getElementById('user').value.trim();
-      var pass = document.getElementById('pass').value;
-      var ok = auth.login(user, pass);
-      if (ok) {
-        toast('登录成功');
-        cfg = cfgStore.load();
-        populate();
-        showDash();
-        document.getElementById('loginForm').reset();
-      } else {
-        err.textContent = '账号或密码错误';
-      }
-    });
-
-    document.getElementById('logoutBtn').onclick = function () {
-      auth.logout();
-      showLogin();
-      toast('已退出');
-    };
-
-    document.getElementById('resetCfg').onclick = function () {
-      if (!confirm('确定恢复出厂默认配置？将覆盖当前所有自定义内容。')) return;
-      cfgStore.reset();
-      cfg = cfgStore.load();
-      populate();
-      toast('已恢复默认配置');
-    };
-
-    // ---- 修改密码 ----
-    document.getElementById('passForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var cur = document.getElementById('p_cur').value;
-      var n1 = document.getElementById('p_new').value;
-      var n2 = document.getElementById('p_new2').value;
-      var err = document.getElementById('passErr');
-      err.textContent = '';
-      if (n1 !== n2) { err.textContent = '两次输入的新密码不一致'; return; }
-      if (n1.length < 6) { err.textContent = '新密码至少 6 位'; return; }
-      var res = auth.changePassword(cur, n1);
-      if (res.ok) {
-        flash('passMsg');
-        document.getElementById('passForm').reset();
-        toast('密码已更新，下次登录请使用新密码');
-      } else {
-        err.textContent = res.reason;
-      }
-    });
-
-    function esc(s) {
-      return String(s || '').replace(/[&<>"']/g, function (m) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
-      });
-    }
-
-    bootstrap();
-  })();
-  </script>
-</body>
-</html>

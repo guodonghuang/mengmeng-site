@@ -51,11 +51,33 @@
     var slides = Array.prototype.slice.call(box.querySelectorAll('.slide'));
     if (slides.length > 1) {
       var idx = 0;
+      // 轮播指示点
+      var dotsBox = document.getElementById('carouselDots');
+      if (dotsBox) {
+        dotsBox.innerHTML = '';
+        slides.forEach(function (_, di) {
+          var d = document.createElement('button');
+          d.className = 'dot' + (di === 0 ? ' active' : '');
+          d.setAttribute('aria-label', '第 ' + (di + 1) + ' 张轮播图');
+          dotsBox.appendChild(d);
+        });
+        dotsBox.querySelectorAll('.dot').forEach(function (d, di) {
+          d.onclick = function () { goTo(di); };
+        });
+      }
       setInterval(function () {
-        slides[idx].classList.remove('active');
-        idx = (idx + 1) % slides.length;
-        slides[idx].classList.add('active');
+        goTo((idx + 1) % slides.length);
       }, 3000);
+      function goTo(n) {
+        slides[idx].classList.remove('active');
+        idx = n;
+        slides[idx].classList.add('active');
+        if (dotsBox) {
+          dotsBox.querySelectorAll('.dot').forEach(function (d, di) {
+            d.classList.toggle('active', di === idx);
+          });
+        }
+      }
     }
   }
 

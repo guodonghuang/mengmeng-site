@@ -184,9 +184,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="素履 SUULY · 时尚简约袜子内衣商城" />
+  <meta name="description" content="素履 SUULY · 时尚简约袜子内衣商城 · 亲肤面料，克制配色" />
   <title>素履 SUULY · 袜子内衣商城</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -197,7 +200,7 @@
         <a href="#shop">商品</a>
         <a href="#story">品牌</a>
         <a href="#service">服务</a>
-        <a href="/admin.html" class="admin-link" title="管理后台">管理</a>
+        <a href="/admin.html" class="admin-link" title="管理后台">管理后台</a>
       </nav>
     </div>
   </header>
@@ -220,12 +223,16 @@
     <!-- 轮播图（后台可配置图片与文案） -->
     <section class="wrap" aria-label="轮播展示">
       <div class="carousel" id="carousel"></div>
+      <div class="carousel-dots" id="carouselDots" aria-label="轮播指示"></div>
     </section>
 
     <!-- 分类 + 商品 -->
     <section class="wrap" id="shop">
       <div class="section-head">
-        <h2 class="section-title">精选商品</h2>
+        <div>
+          <p class="eyebrow">COLLECTION</p>
+          <h2 class="section-title">精选商品</h2>
+        </div>
         <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="商品分类"></div>
       </div>
       <div class="product-grid" id="productGrid"></div>
@@ -239,13 +246,19 @@
           <p class="eyebrow">OUR STORY</p>
           <h2 data-story-title>贴身的分寸感</h2>
           <p data-story-text>我们相信好的基础衣物应当安静、合身、经得起日常。素履 SUULY 专注袜子与内衣两条产品线，以克制的配色与亲肤面料，陪你走过每一个日常。每一件都可被认真洗涤，也能被久穿不厌。</p>
+          <a class="btn" href="#shop">看看本季商品</a>
         </div>
       </div>
     </section>
 
     <!-- 服务说明 -->
     <section class="wrap" id="service">
-      <h2 class="section-title">购物服务</h2>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">SERVICE</p>
+          <h2 class="section-title">购物服务</h2>
+        </div>
+      </div>
       <div class="service-grid" id="serviceGrid"></div>
     </section>
   </main>
